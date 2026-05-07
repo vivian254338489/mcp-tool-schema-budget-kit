@@ -1,0 +1,21 @@
+{
+  "mcpTools": [
+    {
+      "name": "list_local_models",
+      "description": "List locally configured model ids and lightweight compatibility notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Optional provider filter."
+          }
+        }
+      },
+      "x-budget": {
+        "priority": 2,
+        "tags": ["metadata"]
+      }
+    }
+  ]
+}

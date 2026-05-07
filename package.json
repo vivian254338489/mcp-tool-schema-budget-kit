@@ -1,0 +1,30 @@
+{
+  "name": "mcp-tool-schema-budget-kit",
+  "version": "0.1.0",
+  "description": "Offline MCP/OpenAI-compatible tool schema budget analyzer and trimmer.",
+  "type": "module",
+  "bin": {
+    "mcp-tool-schema-budget": "scripts/check.js"
+  },
+  "scripts": {
+    "check": "node scripts/check.js --input fixtures/tools.sample.json --out dist/trimmed-tools.json --max-tools 3 --max-chars 2600 --max-desc-chars 180 --min-priority 1 --pretty"
+  },
+  "keywords": [
+    "mcp",
+    "openai-compatible",
+    "tool-calls",
+    "schema",
+    "tokens"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "scripts",
+    "fixtures",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ]
+}

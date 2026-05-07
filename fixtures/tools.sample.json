@@ -1,0 +1,101 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "docs_search",
+        "description": "Search internal developer documentation by keyword, repository, package name, model family, endpoint, or compatibility concern. Use this before answering setup questions because it returns source links and short excerpts instead of broad web results.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "A concise search query containing the product, endpoint, or setup issue."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "description": "Maximum number of matching documents to return."
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      "x-budget": {
+        "priority": 3,
+        "tags": ["search", "docs"]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fetch_pricing_metadata",
+        "description": "Fetch locally cached model pricing metadata and capability hints for an OpenAI-compatible base URL. The cache is intended for request planning and should be verified against the provider before billing-sensitive workflows.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "base_url": {
+              "type": "string",
+              "description": "The OpenAI-compatible API base URL, for example https://www.tken.shop/v1."
+            },
+            "model": {
+              "type": "string",
+              "description": "Optional model id to narrow the metadata lookup."
+            }
+          }
+        }
+      },
+      "x-budget": {
+        "priority": 2,
+        "tags": ["metadata", "pricing"]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "route_tool_bundle",
+        "description": "Select a small set of relevant tools for the next request based on user intent, route tags, and local budget constraints.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "string",
+              "description": "Short user intent summary."
+            },
+            "tags": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Allowed route tags."
+            }
+          },
+          "required": ["intent"]
+        }
+      },
+      "x-budget": {
+        "priority": 3,
+        "tags": ["routing"]
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "deep_audit_everything",
+        "description": "Run a broad audit across all available tool definitions, nested schemas, generated examples, historical logs, compatibility notes, retry behavior, environment assumptions, local fixture drift, naming conventions, parameter descriptions, and possible request-shaping concerns. This intentionally verbose sample exists to show description bloat in the analyzer report.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "string",
+              "description": "Audit scope."
+            }
+          }
+        }
+      },
+      "x-budget": {
+        "priority": 0,
+        "tags": ["audit"]
+      }
+    }
+  ]
+}
